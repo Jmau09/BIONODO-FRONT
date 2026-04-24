@@ -1,4 +1,4 @@
-const BIONODO_CONFIG = window.BIONODO_CONFIG;
+﻿const BIONODO_CONFIG = window.BIONODO_CONFIG;
 const loginForm = document.getElementById("loginForm");
 const messageDiv = document.getElementById("message");
 const loginParams = new URLSearchParams(window.location.search);
@@ -20,7 +20,7 @@ loginForm.addEventListener("submit", async function (e) {
   }
 
   if (!password) {
-    messageDiv.textContent = "La contraseña es obligatoria";
+    messageDiv.textContent = "La contraseÃ±a es obligatoria";
     messageDiv.classList.add("error");
     return;
   }
@@ -51,7 +51,7 @@ loginForm.addEventListener("submit", async function (e) {
       messageDiv.textContent = data;
       messageDiv.classList.add("success");
 
-      // Guardar sesión simple en localStorage
+      // Guardar sesiÃ³n simple en localStorage
       localStorage.setItem("isLoggedIn", "true");
       localStorage.setItem("userType", tipoUsuario);
       localStorage.setItem("userEmail", email);
@@ -72,7 +72,7 @@ loginForm.addEventListener("submit", async function (e) {
   } catch (error) {
     messageDiv.textContent = "No se pudo conectar con el servidor";
     messageDiv.classList.add("error");
-    console.error("Error de conexión:", error);
+    console.error("Error de conexiÃ³n:", error);
   }
 });
 
@@ -85,5 +85,6 @@ function redirigirUsuarioPostLogin() {
     return;
   }
 
-  BIONODO_CONFIG.navigate("dashboardUsuario");
+  BIONODO_CONFIG.navigate("index");
 }
+

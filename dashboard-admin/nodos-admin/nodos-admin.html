@@ -164,8 +164,13 @@
   </div>
 
   <div id="qrModal" class="modal hidden">
-    <div class="modal-content qr-modal-content">
+  <div class="modal-content qr-modal-content">
+    <div class="qr-modal-header">
       <h3>QR del nodo</h3>
+      <button type="button" class="qr-close-btn" id="btnCerrarQrModalIcon" aria-label="Cerrar modal">X</button>
+    </div>
+
+    <div class="qr-modal-scroll">
       <div class="qr-meta">
         <span id="qrNodeBadge" class="badge neutral-badge">Nodo</span>
         <p id="qrNodeText" class="qr-node-text">Generando informacion del nodo...</p>
@@ -177,6 +182,23 @@
           Preparando vista previa del codigo QR...
         </div>
       </div>
+
+      <div class="qr-url-block">
+        <label for="qrUrlField">Enlace publico del nodo</label>
+        <textarea id="qrUrlField" readonly></textarea>
+      </div>
+
+      <div id="qrHelperNote" class="qr-helper-note"></div>
+
+      <div class="modal-actions qr-actions">
+        <button class="btn-primary" id="btnAbrirQrUrl">Abrir enlace</button>
+        <button class="btn-secondary" id="btnCopiarQrUrl">Copiar enlace</button>
+        <button class="btn-secondary" id="btnDescargarQr">Descargar QR</button>
+        <button class="btn-secondary" id="btnCerrarQrModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
       <div class="qr-url-block">
         <label for="qrUrlField">Enlace publico del nodo</label>
@@ -218,5 +240,7 @@
   <script src="nodos-admin.js"></script>
 </body>
 </html>
+
+
 
 

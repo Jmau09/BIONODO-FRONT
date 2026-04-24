@@ -1901,3 +1901,136 @@ body {
     line-height: 1.5;
   }
 }
+
+/* Mobile chatbot simplification */
+@media (max-width: 760px) {
+  .chatbot-panel {
+    padding: 12px;
+  }
+
+  .chatbot-stage-shell {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .chatbot-side-rail {
+    display: none;
+  }
+
+  .chatbot-main {
+    min-height: auto;
+    border-radius: 20px;
+  }
+
+  .chatbot-spotlight {
+    padding: 14px 14px 18px;
+    gap: 12px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .spotlight-orb {
+    width: 54px;
+    height: 54px;
+  }
+
+  .spotlight-core {
+    inset: 16px;
+  }
+
+  .spotlight-core img {
+    width: 24px;
+    height: 24px;
+  }
+
+  .spotlight-copy h3 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+
+  .spotlight-copy p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .chat-mood-pills {
+    display: none;
+  }
+
+  .chat-window {
+    margin: 0 10px;
+    height: min(48vh, 380px);
+    padding: 12px 10px 10px;
+    border-radius: 18px;
+  }
+
+  .chatbot-messages {
+    gap: 12px;
+  }
+
+  .chat-bubble {
+    padding: 12px 13px;
+    border-radius: 18px;
+    box-shadow: 0 10px 18px rgba(37, 100, 40, 0.08);
+  }
+
+  .chat-bubble.user {
+    max-width: 82%;
+  }
+
+  .chat-bubble.bot {
+    max-width: 100%;
+    width: 100%;
+    padding-left: 14px;
+  }
+
+  .chat-bubble-title {
+    font-size: 0.94rem;
+  }
+
+  .chat-bubble-text,
+  .chat-footer,
+  .chat-bullet-list {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .chat-inline-chip {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .chatbot-guided-note {
+    margin: 8px 10px 10px;
+    padding: 12px 14px;
+    border-radius: 0 0 18px 18px;
+    gap: 10px;
+  }
+
+  .guided-note-copy p {
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-panel {
+    padding: 10px;
+  }
+
+  .chatbot-spotlight {
+    padding: 12px 12px 16px;
+  }
+
+  .spotlight-copy h3 {
+    font-size: 1rem;
+  }
+
+  .chat-window {
+    height: min(44vh, 340px);
+    margin: 0 8px;
+  }
+
+  .chatbot-guided-note {
+    margin: 8px 8px 8px;
+    padding: 11px 12px;
+  }
+}

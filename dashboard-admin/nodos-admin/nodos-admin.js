@@ -51,6 +51,7 @@ const btnAbrirQrUrl = document.getElementById("btnAbrirQrUrl");
 const btnCopiarQrUrl = document.getElementById("btnCopiarQrUrl");
 const btnDescargarQr = document.getElementById("btnDescargarQr");
 const btnCerrarQrModal = document.getElementById("btnCerrarQrModal");
+const btnCerrarQrModalIcon = document.getElementById("btnCerrarQrModalIcon");
 
 const deleteModal = document.getElementById("deleteModal");
 const deleteText = document.getElementById("deleteText");
@@ -106,10 +107,11 @@ closeDetailBtn.addEventListener("click", () => {
   detailModal.classList.add("hidden");
 });
 
-btnCerrarQrModal.addEventListener("click", cerrarModalQr);
 btnAbrirQrUrl.addEventListener("click", abrirEnlaceQrActual);
 btnCopiarQrUrl.addEventListener("click", copiarEnlaceQrActual);
 btnDescargarQr.addEventListener("click", descargarQrActual);
+btnCerrarQrModal.addEventListener("click", cerrarModalQr);
+btnCerrarQrModalIcon.addEventListener("click", cerrarModalQr);
 qrModal.addEventListener("click", (event) => {
   if (event.target === qrModal) {
     cerrarModalQr();
@@ -1015,6 +1017,7 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+
 
 
 

@@ -2056,3 +2056,73 @@ body::after {
 .map-section .section-heading p {
   max-width: none !important;
 }
+
+/* Mobile map calibration for final campus image */
+@media (max-width: 760px) {
+  .map-wrapper {
+    min-height: 350px;
+  }
+
+  .campus-map-image,
+  .map-layer {
+    transform: scale(1.22) translateY(-6px);
+    transform-origin: center center;
+  }
+
+  .map-node {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 8px 16px rgba(46, 125, 50, 0.22);
+  }
+
+  .map-node::after {
+    inset: -7px;
+  }
+
+  .map-user-marker {
+    width: 18px;
+    height: 18px;
+  }
+
+  .map-user-marker::after {
+    inset: -8px;
+  }
+
+  .map-zoom-controls {
+    gap: 6px;
+    transform: scale(0.94);
+    transform-origin: top left;
+  }
+
+  .zoom-btn,
+  .zoom-level-badge {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .map-wrapper {
+    min-height: 320px;
+  }
+
+  .campus-map-image,
+  .map-layer {
+    transform: scale(1.28) translateY(-8px);
+  }
+
+  .map-node {
+    width: 16px;
+    height: 16px;
+  }
+
+  .map-node::after {
+    inset: -6px;
+  }
+
+  .map-user-marker {
+    width: 16px;
+    height: 16px;
+  }
+}

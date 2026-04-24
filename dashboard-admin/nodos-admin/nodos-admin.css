@@ -773,3 +773,59 @@ body {
   }
 }
 
+
+/* QR modal usability */
+.qr-modal-content {
+  max-width: 560px;
+  max-height: min(88vh, 760px);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.qr-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.qr-modal-header h3 {
+  margin: 0;
+}
+
+.qr-close-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(46, 125, 50, 0.1);
+  color: #2e7d32;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.qr-modal-scroll {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+@media (max-width: 720px) {
+  .qr-modal-content {
+    max-height: min(90vh, 760px);
+    padding: 14px 14px 12px;
+  }
+
+  .qr-modal-scroll {
+    padding-right: 2px;
+  }
+
+  .qr-close-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
