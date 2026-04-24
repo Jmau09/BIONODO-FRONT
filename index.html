@@ -1,0 +1,318 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIONODO</title>
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <script src="./assets/runtime-config.js"></script>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="Logo de Bionodo">
+        <div>
+          <strong>BIONODO</strong>
+          <span>Explora el campus vivo</span>
+        </div>
+      </a>
+
+      <nav class="site-nav">
+        <a href="#quienes-somos">Quienes somos</a>
+        <a href="#plantas-registradas">Plantas registradas</a>
+        <a href="#mapa-campus">Mapa del campus</a>
+        <a href="#explora">Explora</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-secondary" id="btnRegistroHeader">Registrarse</button>
+        <button type="button" class="btn-primary" id="btnLoginHeader">Iniciar sesion</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="explora">
+        <div class="hero-copy">
+          <span class="eyebrow">Proyecto academico</span>
+          <h1>Conecta el mapa del campus con la biodiversidad que lo habita.</h1>
+          <p>
+            BIONODO transforma el recorrido universitario en una experiencia viva:
+            ubica nodos botanicos, descubre especies y prepara al visitante para un
+            recorrido guiado antes de iniciar sesion.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="btnExplorarMapa">Explorar mapa</button>
+            <button type="button" class="btn-contrast" id="btnExplorarPlantas">Ver plantas</button>
+            <button type="button" class="btn-secondary" id="btnLoginHero">Iniciar sesion</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="hero-card">
+            <span class="hero-card-label">Recorrido vivo</span>
+            <strong id="heroSummaryText">0 plantas, 0 insignias y 0 nodos para descubrir el campus.</strong>
+            <p>
+              Esta base publica deja lista la historia del proyecto, el mapa del campus y
+              la vista previa del nodo antes de pasar al login y al desbloqueo.
+            </p>
+            <div class="hero-metrics">
+  <article>
+    <span>Nodos</span>
+    <strong id="heroMetricNodos">0</strong>
+  </article>
+  <article>
+    <span>Plantas</span>
+    <strong id="heroMetricPlantas">0</strong>
+  </article>
+  <article>
+    <span>Insignias</span>
+    <strong id="heroMetricInsignias">0</strong>
+  </article>
+</div>
+</div>
+</aside>
+      </section>
+
+      <section class="about-section" id="quienes-somos">
+        <div class="section-heading">
+          <span class="section-tag">Quienes somos</span>
+          <h2>Una plantilla base para contar el origen del proyecto y como usarlo.</h2>
+          <p>
+            Aqui podras reemplazar luego el contenido por la historia real de BIONODO,
+            el equipo de desarrollo, la guia de uso y el impacto del recorrido botanico.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="video-card">
+            <div class="video-placeholder">
+              <div class="play-badge">Video del proyecto</div>
+              <p>Placeholder para el video institucional, tutorial o presentacion del equipo.</p>
+            </div>
+          </article>
+
+          <article class="about-card">
+            <h3>Que encontrara cada visitante</h3>
+            <ul>
+              <li>Un mapa del campus con nodos botanicos interactivos.</li>
+              <li>Informacion breve de cada especie antes de iniciar sesion.</li>
+              <li>Una ruta clara para pasar del mapa publico al recorrido completo.</li>
+            </ul>
+          </article>
+
+          <article class="about-card">
+            <h3>Equipo y proyeccion</h3>
+            <p>
+              Este bloque queda listo para nombres, roles, docentes, aliados, semillero
+              o una linea de tiempo del proyecto.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="plantas-section" id="plantas-registradas">
+        <div class="section-heading">
+          <span class="section-tag">Plantas registradas</span>
+          <h2>Consulta el catalogo botanico que ya esta cargado en BIONODO.</h2>
+          <p>
+            Esta vista publica te deja explorar las especies registradas antes de entrar al recorrido.
+            Si una planta ya tiene nodo asociado, desde aqui puedes saltar directo al mapa.
+          </p>
+        </div>
+
+        <div class="plantas-shell">
+          <div class="plantas-toolbar">
+            <div>
+              <h3>Catalogo publico de plantas</h3>
+              <p id="plantsStatus">Consultando plantas registradas...</p>
+            </div>
+
+            <div class="plantas-toolbar-actions">
+              <label class="plant-search">
+                <span>Buscar</span>
+                <input type="search" id="plantSearchInput" placeholder="Nombre comun o cientifico">
+              </label>
+              <span id="plantCountBadge" class="pill">0 plantas</span>
+            </div>
+          </div>
+
+          <div id="plantasContainer" class="plantas-grid">
+            <article class="plant-card plant-card-loading">
+              <div class="plant-card-copy">
+                <span class="plant-card-chip">Cargando</span>
+                <h3>Consultando especies registradas...</h3>
+                <p>En unos segundos veras aqui el listado publico conectado a la base de datos.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section" id="mapa-campus">
+        <div class="section-heading compact">
+          <span class="section-tag">Mapa interactivo</span>
+          <h2>Explora el campus, abre la vista previa del nodo y continua al login.</h2>
+          <p>
+            Haz clic sobre un nodo para ver una ficha rapida en el panel lateral. Si quieres
+            una vista mas inmersiva, abre la vista previa y desde alli podras continuar al login.
+          </p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="map-layout">
+          <section class="map-card">
+            <div class="map-toolbar">
+              <div>
+                <h3>Mapa del campus</h3>
+                <p id="mapStatus">Cargando nodos...</p>
+              </div>
+              <div class="map-toolbar-actions">
+                <button type="button" class="btn-contrast" id="btnLocateMe">Estoy aqui</button>
+                <button type="button" class="btn-secondary" id="btnRecenter">Recentrar</button>
+                <button type="button" class="btn-primary" id="btnLoginMap">Iniciar sesion</button>
+              </div>
+            </div>
+
+            <div class="map-wrapper">
+              <div class="map-zoom-controls">
+                <button type="button" class="zoom-btn" id="btnZoomOut" aria-label="Alejar mapa">-</button>
+                <span id="zoomLevelBadge" class="zoom-level-badge">100%</span>
+                <button type="button" class="zoom-btn" id="btnZoomIn" aria-label="Acercar mapa">+</button>
+                <button type="button" class="zoom-btn zoom-reset-btn" id="btnZoomReset">Reset</button>
+              </div>
+
+              <div id="mapViewport" class="map-viewport">
+                <div id="mapStage" class="map-stage">
+                  <img src="./assets/campus-map-final.png" alt="Croquis del campus" class="campus-map-image" draggable="false">
+                  <div id="mapLayer" class="map-layer" aria-label="Nodos del campus"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-help">
+              <div class="map-help-copy">
+                <span id="nodeCountBadge" class="pill">0 nodos</span>
+                <span id="referenceBadge" class="pill reference-pill">Punto actual: no definido</span>
+                <span id="nearestNodeBadge" class="pill nearest-pill">Nodo cercano: pendiente</span>
+                <p>
+                  Los nodos se dibujan con coordenadas guardadas en base de datos y se superponen
+                  sobre el croquis del campus para mantener la ubicacion real del recorrido. Usa
+                  el zoom o la rueda del mouse para ver mejor el mapa y arrastra cuando estes acercado.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="info-panel">
+            <div id="emptyState" class="empty-panel">
+              <span class="detail-panel-tag">Vista previa del nodo</span>
+              <h3>Selecciona un nodo del mapa</h3>
+              <p>
+                Aqui veras el nombre del nodo, la planta asociada, imagenes, datos botanicos
+                y el acceso a una vista previa mas interactiva antes del login.
+              </p>
+            </div>
+
+            <div id="nodeDetail" class="node-detail hidden">
+              <div class="node-detail-banner">
+                <span id="detailCode" class="detail-code-pill"></span>
+                <p class="detail-banner-label">Nodo seleccionado</p>
+                <h3 id="detailName">Nodo</h3>
+                <p id="detailPlantName" class="detail-plant-name"></p>
+              </div>
+
+              <div id="detailMedia" class="detail-media"></div>
+<div class="detail-insights">
+                <article class="detail-insight-card">
+                  <span>Origen</span>
+                  <strong id="detailOrigen">--</strong>
+                </article>
+                <article class="detail-insight-card">
+                  <span>Morfologia</span>
+                  <strong id="detailMorfologia">--</strong>
+                </article>
+                <article class="detail-insight-card">
+                  <span>Biodiversidad</span>
+                  <strong id="detailBiodiversidad">--</strong>
+                </article>
+                <article class="detail-insight-card">
+                  <span>Reproduccion</span>
+                  <strong id="detailReproduccion">--</strong>
+                </article>
+              </div>
+
+              <div class="detail-actions">
+                <button type="button" class="btn-primary" id="btnNodePrimary">Iniciar sesion para desbloquear</button>
+                <button type="button" class="btn-contrast" id="btnNodeSecondary">Abrir vista previa</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="previewModal" class="preview-modal hidden">
+    <div class="preview-dialog">
+      <button type="button" id="closePreviewModal" class="preview-close" aria-label="Cerrar vista previa">x</button>
+
+      <div class="preview-grid">
+        <section class="preview-media-panel">
+          <div id="previewLeadMedia" class="preview-lead-media"></div>
+          <div id="previewMediaRail" class="preview-media-rail"></div>
+        </section>
+
+        <section class="preview-copy-panel">
+          <span id="previewCode" class="preview-chip">Nodo</span>
+          <h3 id="previewName">Vista previa del nodo</h3>
+          <p id="previewPlant" class="preview-plant"></p>
+          <p id="previewDescription" class="preview-description"></p>
+
+          <div class="preview-facts">
+            <article>
+              <span>Origen</span>
+              <strong id="previewOrigen">--</strong>
+            </article>
+            <article>
+              <span>Morfologia</span>
+              <strong id="previewMorfologia">--</strong>
+            </article>
+            <article>
+              <span>Biodiversidad</span>
+              <strong id="previewBiodiversidad">--</strong>
+            </article>
+            <article>
+              <span>Reproduccion</span>
+              <strong id="previewReproduccion">--</strong>
+            </article>
+          </div>
+
+          <div class="preview-note">
+            <strong>Que sigue:</strong>
+            <p>
+              Esta es una vista previa publica. Para desbloquear el nodo y abrir la experiencia
+              completa del recorrido debes iniciar sesion.
+            </p>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="btn-primary" id="btnPreviewPrimary">Ir al login</button>
+            <button type="button" class="btn-secondary" id="btnPreviewSecondary">Seguir explorando</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/app-config.js"></script>
+  <script src="./index.js"></script>
+</body>
+</html>
+
+
+
+
+

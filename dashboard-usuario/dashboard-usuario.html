@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Usuario - BIONODO</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <script src="../assets/runtime-config.js"></script>
+  <link rel="stylesheet" href="dashboard-usuario.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <main class="dashboard-container">
+    <section class="dashboard-card">
+      <div class="logo-container">
+        <img src="../assets/logo.png" alt="Logo de Bionodo">
+      </div>
+
+      <div class="dashboard-header">
+        <div>
+          <h1>BIONODO</h1>
+          <p class="subtitle">Explora nodos y consulta tu progreso</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-primary" id="btnProfile">Mi perfil</button>
+          <button type="button" class="btn-secondary" id="btnReload">Recargar</button>
+          <button type="button" class="btn-secondary" id="btnLogout">Cerrar sesion</button>
+        </div>
+      </div>
+
+      <section class="welcome-box">
+        <h2 id="welcomeTitle">Bienvenido</h2>
+        <p id="welcomeText">
+          Consulta los nodos disponibles y entra a la experiencia de cada planta desde aqui.
+        </p>
+      </section>
+
+      <div id="message" class="message"></div>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-label">Total de nodos</span>
+          <strong id="summaryTotalNodos">--</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Nodos desbloqueados</span>
+          <strong id="summaryUnlockedNodos">--</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Insignias</span>
+          <strong id="summaryInsignias">--</strong>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Progreso</span>
+          <strong id="summaryProgress">--</strong>
+        </article>
+      </section>
+
+      <section class="badges-section">
+        <div class="badges-header">
+          <div>
+            <h3>Ruta de insignias</h3>
+            <p>Consulta las insignias que ya ganaste y lo que te falta para la siguiente meta.</p>
+          </div>
+          <span id="badgesUnlockedCount" class="badges-counter">0 de 8 desbloqueadas</span>
+        </div>
+
+        <article class="badge-journey-card">
+          <div class="journey-copy">
+            <span class="journey-label">Siguiente objetivo</span>
+            <strong id="nextBadgeTitle">Cargando ruta...</strong>
+            <p id="nextBadgeText">Estamos preparando tu avance de insignias.</p>
+          </div>
+          <div class="journey-progress">
+            <div class="journey-progress-track">
+              <div id="journeyProgressFill" class="journey-progress-fill"></div>
+            </div>
+            <span id="journeyProgressText">0 / 40 nodos</span>
+          </div>
+        </article>
+
+        <div id="badgesContainer" class="badges-grid">
+          <div class="empty-state">Cargando insignias...</div>
+        </div>
+      </section>
+
+      <section class="badges-section special-badges-section">
+        <div class="badges-header">
+          <div>
+            <h3>Insignias especiales</h3>
+            <p>Aqui aparecen las insignias manuales o de eventos que no hacen parte de la ruta automatica por nodos.</p>
+          </div>
+          <span id="specialBadgesCount" class="badges-counter">0 especiales</span>
+        </div>
+
+        <div id="specialBadgesContainer" class="badges-grid">
+          <div class="empty-state">Cargando insignias especiales...</div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="search-box">
+          <label for="searchNodo">Buscar nodo por codigo o nombre</label>
+          <input type="text" id="searchNodo" placeholder="Ejemplo: NODO-01 o jardin central">
+        </div>
+      </section>
+
+      <section class="nodes-section">
+        <div class="nodes-header">
+          <h3>Nodos disponibles</h3>
+          <span id="nodesCount" class="nodes-count">0 nodos</span>
+        </div>
+        <div id="nodesContainer" class="nodes-grid">
+          <div class="empty-state">Cargando nodos...</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="../assets/app-config.js"></script>
+  <script src="../assets/badge-milestones.js"></script>
+  <script src="dashboard-usuario.js"></script>
+</body>
+</html>

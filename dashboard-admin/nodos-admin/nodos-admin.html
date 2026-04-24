@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nodos - BIONODO</title>
+  <link rel="icon" type="image/png" href="../../assets/logo.png">
+  <script src="../../assets/runtime-config.js"></script>
+  <link rel="stylesheet" href="nodos-admin.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <main class="nodos-container">
+    <section class="nodos-card">
+      <div class="logo-container">
+        <img src="../../assets/logo.png" alt="Logo de Bionodo">
+      </div>
+
+      <h1>BIONODO</h1>
+      <p class="subtitle">Gestion de nodos del mapa</p>
+
+      <div class="top-actions">
+        <button class="btn-secondary" onclick="volverDashboard()">Volver al dashboard</button>
+        <button class="btn-secondary" onclick="cerrarSesion()">Cerrar sesion</button>
+      </div>
+
+      <section class="accordion-box">
+        <button class="accordion-toggle active" type="button" data-target="buscarIdSection">
+          <span>Buscar nodo por ID</span>
+          <span class="accordion-icon">-</span>
+        </button>
+
+        <div class="accordion-content show" id="buscarIdSection">
+          <div class="search-box">
+            <input type="number" id="searchId" placeholder="Ingrese el ID del nodo">
+            <button class="btn-primary" id="btnBuscarId">Buscar por ID</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="accordion-box">
+        <button class="accordion-toggle" type="button" data-target="buscarCodigoSection">
+          <span>Buscar nodo por codigo</span>
+          <span class="accordion-icon">+</span>
+        </button>
+
+        <div class="accordion-content" id="buscarCodigoSection">
+          <div class="search-box">
+            <input type="text" id="searchCodigo" placeholder="Ingrese el codigo del nodo">
+            <button class="btn-primary" id="btnBuscarCodigo">Buscar por codigo</button>
+            <button class="btn-secondary" id="btnRecargar">Mostrar todos</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="accordion-box">
+        <button class="accordion-toggle" type="button" data-target="guardarSection">
+          <span>Crear / actualizar nodo</span>
+          <span class="accordion-icon">+</span>
+        </button>
+
+        <div class="accordion-content" id="guardarSection">
+          <div class="editing-banner" id="editingBanner">
+            Modo edicion activado
+          </div>
+
+          <section class="map-selector-box">
+            <div class="map-selector-header">
+              <div>
+                <h3>Ubicacion del nodo en el mapa</h3>
+                <p>Haz clic izquierdo sobre el croquis para fijar la posicion X/Y. Si haces zoom, usa clic derecho para arrastrar el mapa con precision.</p>
+              </div>
+              <span id="selectedMapPoint" class="badge neutral-badge">Sin punto seleccionado</span>
+            </div>
+
+            <div class="admin-map-wrapper">
+              <div class="admin-map-controls">
+                <button type="button" class="map-control-btn" id="btnAdminZoomOut" aria-label="Alejar mapa">-</button>
+                <span id="adminZoomLevel" class="map-control-badge">100%</span>
+                <button type="button" class="map-control-btn" id="btnAdminZoomIn" aria-label="Acercar mapa">+</button>
+                <button type="button" class="map-control-btn" id="btnAdminZoomReset">Reset</button>
+              </div>
+
+              <div id="adminMapViewport" class="admin-map-viewport">
+                <div id="adminMapStage" class="admin-map-stage">
+                  <img src="../../assets/campus-map-final.png" alt="Croquis del campus" class="admin-map-image">
+                  <div id="adminMapLayer" class="admin-map-layer"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <form id="nodoForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="codigoNodo">Codigo del nodo</label>
+              <input type="text" id="codigoNodo" placeholder="Ingrese el codigo del nodo">
+              <small id="codigoNodoError" class="field-message"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="nombreNodo">Nombre del nodo</label>
+              <input type="text" id="nombreNodo" placeholder="Ingrese el nombre del nodo">
+              <small id="nombreNodoError" class="field-message"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="posicionX">Posicion X (%)</label>
+              <input type="number" step="any" min="0" max="100" id="posicionX" placeholder="Selecciona un punto en el mapa">
+              <small id="posicionXError" class="field-message"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="posicionY">Posicion Y (%)</label>
+              <input type="number" step="any" min="0" max="100" id="posicionY" placeholder="Selecciona un punto en el mapa">
+              <small id="posicionYError" class="field-message"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="videoUrl">URL del video</label>
+              <input type="text" id="videoUrl" placeholder="Ingrese la URL del video">
+              <small id="videoUrlError" class="field-message"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="nombreCientificoPlanta">Nombre cientifico de la planta</label>
+              <input type="text" id="nombreCientificoPlanta" placeholder="Ingrese el nombre cientifico asociado">
+              <small id="nombreCientificoPlantaError" class="field-message"></small>
+            </div>
+
+            <div class="form-actions full-width">
+              <button type="button" class="btn-primary" id="btnGuardarNodo">Guardar nodo</button>
+              <button type="button" class="btn-secondary" id="btnActualizarNodo">Actualizar nodo</button>
+              <button type="button" class="btn-secondary" id="btnLimpiarFormulario">Limpiar</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div id="message" class="message"></div>
+
+      <section class="accordion-box">
+        <button class="accordion-toggle active" type="button" data-target="listaSection">
+          <span>Nodos registrados</span>
+          <span class="accordion-icon">-</span>
+        </button>
+
+        <div class="accordion-content show" id="listaSection">
+          <div class="list-header">
+            <span id="totalNodos" class="badge">0 nodos</span>
+          </div>
+          <div id="nodosContainer" class="nodos-grid"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-content large-modal">
+      <h3>Detalle del nodo</h3>
+      <div id="detailContent" class="detail-list"></div>
+      <button class="btn-primary" id="closeDetailBtn">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-content qr-modal-content">
+      <h3>QR del nodo</h3>
+      <div class="qr-meta">
+        <span id="qrNodeBadge" class="badge neutral-badge">Nodo</span>
+        <p id="qrNodeText" class="qr-node-text">Generando informacion del nodo...</p>
+      </div>
+
+      <div class="qr-preview-shell">
+        <img id="qrImage" class="qr-image hidden" alt="Codigo QR del nodo">
+        <div id="qrFallback" class="qr-fallback">
+          Preparando vista previa del codigo QR...
+        </div>
+      </div>
+
+      <div class="qr-url-block">
+        <label for="qrUrlField">Enlace publico del nodo</label>
+        <textarea id="qrUrlField" readonly></textarea>
+      </div>
+
+      <div id="qrHelperNote" class="qr-helper-note"></div>
+
+      <div class="modal-actions qr-actions">
+        <button class="btn-primary" id="btnAbrirQrUrl">Abrir enlace</button>
+        <button class="btn-secondary" id="btnCopiarQrUrl">Copiar enlace</button>
+        <button class="btn-secondary" id="btnDescargarQr">Descargar QR</button>
+        <button class="btn-secondary" id="btnCerrarQrModal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="deleteModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Confirmar eliminacion</h3>
+      <p id="deleteText">¿Deseas eliminar este nodo?</p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="confirmDeleteBtn">Eliminar</button>
+        <button class="btn-secondary" id="cancelDeleteBtn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="successModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="success-icon">OK</div>
+      <h3>Operacion exitosa</h3>
+      <p id="successText">La accion se realizo correctamente.</p>
+      <button class="btn-primary" id="closeSuccessBtn">Aceptar</button>
+    </div>
+  </div>
+
+  <script src="../../assets/app-config.js"></script>
+  <script src="nodos-admin.js"></script>
+</body>
+</html>
+
+
