@@ -544,18 +544,35 @@ function convertirYoutubeAEmbed(url) {
   try {
     if (!url) return null;
 
-    if (url.includes("youtube.com/watch?v=")) {
-      const videoId = new URL(url).searchParams.get("v");
+    const parsedUrl = new URL(url);
+    const host = parsedUrl.hostname.replace(/^www\./i, "").toLowerCase();
+    const path = parsedUrl.pathname;
+
+    if (host === "youtu.be") {
+      const videoId = path.split("/").filter(Boolean)[0];
       return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
     }
 
-    if (url.includes("youtu.be/")) {
-      const parts = url.split("youtu.be/");
-      return parts[1] ? `https://www.youtube.com/embed/${parts[1].split("?")[0]}` : null;
-    }
+    if (host === "youtube.com" || host === "m.youtube.com") {
+      if (path === "/watch") {
+        const videoId = parsedUrl.searchParams.get("v");
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+      }
 
-    if (url.includes("/embed/")) {
-      return url;
+      if (path.startsWith("/shorts/")) {
+        const videoId = path.split("/shorts/")[1]?.split("/")[0]?.split("?")[0];
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+      }
+
+      if (path.startsWith("/embed/")) {
+        const videoId = path.split("/embed/")[1]?.split("/")[0]?.split("?")[0];
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+      }
+
+      if (path.startsWith("/live/")) {
+        const videoId = path.split("/live/")[1]?.split("/")[0]?.split("?")[0];
+        return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+      }
     }
   } catch {
     return null;
@@ -853,3 +870,4 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+
