@@ -15,6 +15,8 @@ const posicionXInput = document.getElementById("posicionX");
 const posicionYInput = document.getElementById("posicionY");
 const videoUrlInput = document.getElementById("videoUrl");
 const nombreCientificoPlantaInput = document.getElementById("nombreCientificoPlanta");
+const plantasDisponiblesList = document.getElementById("plantasDisponiblesList");
+const nombreCientificoPlantaHint = document.getElementById("nombreCientificoPlantaHint");
 const editingBanner = document.getElementById("editingBanner");
 const adminMapViewport = document.getElementById("adminMapViewport");
 const adminMapStage = document.getElementById("adminMapStage");
@@ -77,18 +79,20 @@ let adminDragOriginY = 0;
 let adminMapPointerDown = false;
 let adminMapPointerId = null;
 let qrNodoActual = null;
+let plantasDisponibles = [];
 
 const API_BASE = `${BIONODO_CONFIG.api.catalogo}/api/proyecto/nodomapa`;
 const LIST_NODOS_URL = `${API_BASE}/listar`;
 const SAVE_NODO_URL = `${API_BASE}/save`;
 const UPDATE_NODO_URL = `${API_BASE}/update`;
+const PLANTAS_DISPONIBLES_URL = `${API_BASE}/plantas-disponibles`;
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   validarAccesoAdmin();
   configurarAcordeones();
   configurarMapaAdmin();
-  cargarNodos();
   actualizarEstadoEdicion();
+  await Promise.all([cargarNodos(), cargarPlantasDisponibles()]);
 });
 
 btnBuscarId.addEventListener("click", buscarNodoPorId);
@@ -181,6 +185,53 @@ async function cargarNodos() {
     mostrarError("No se pudieron cargar los nodos");
     nodosContainer.innerHTML = `<div class="empty-state">Error al cargar nodos</div>`;
   }
+}
+
+async function cargarPlantasDisponibles(plantaActual = "") {
+  try {
+    const response = await fetch(PLANTAS_DISPONIBLES_URL);
+    if (!response.ok) {
+      throw new Error("No se pudieron consultar las plantas disponibles");
+    }
+
+    const data = await response.json();
+    plantasDisponibles = Array.isArray(data) ? data : [];
+    actualizarOpcionesPlantasDisponibles(plantasDisponibles, plantaActual);
+  } catch (error) {
+    console.error("Error cargando plantas disponibles:", error);
+    plantasDisponibles = [];
+    actualizarOpcionesPlantasDisponibles([], plantaActual);
+    nombreCientificoPlantaHint.textContent = "No se pudieron cargar las plantas disponibles en este momento.";
+  }
+}
+
+function actualizarOpcionesPlantasDisponibles(lista, plantaActual = "") {
+  const opciones = [...lista];
+  const valorActual = String(plantaActual || "").trim();
+
+  if (valorActual && !opciones.some((item) => item.toLowerCase() === valorActual.toLowerCase())) {
+    opciones.push(valorActual);
+  }
+
+  opciones.sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
+  plantasDisponiblesList.innerHTML = opciones
+    .map((nombre) => `<option value="${escapeHtml(nombre)}"></option>`)
+    .join("");
+
+  if (!lista.length && !valorActual) {
+    nombreCientificoPlantaHint.textContent = "Todas las plantas ya tienen nodo o aun no hay plantas registradas.";
+    return;
+  }
+
+  const totalBase = lista.length;
+  nombreCientificoPlantaHint.textContent = totalBase > 0
+    ? `${totalBase} planta${totalBase === 1 ? "" : "s"} disponible${totalBase === 1 ? "" : "s"} para crear nodos.`
+    : "La planta actual se conserva para que puedas editar el nodo sin perder la relacion.";
+}
+
+function esRespuestaDeError(texto) {
+  const valor = String(texto || "").trim().toLowerCase();
+  return valor.startsWith("error") || valor.includes(" no se pudo ");
 }
 
 async function buscarNodoPorId() {
@@ -282,13 +333,13 @@ async function guardarNodo() {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo guardar el nodo");
     }
 
     mostrarExitoModal(data || "Nodo guardado correctamente");
     limpiarFormulario();
-    await cargarNodos();
+    await Promise.all([cargarNodos(), cargarPlantasDisponibles()]);
 
   } catch (error) {
     console.error("Error guardando nodo:", error);
@@ -330,13 +381,13 @@ async function actualizarNodo() {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo actualizar el nodo");
     }
 
     mostrarExitoModal(data || "Nodo actualizado correctamente");
     limpiarFormulario();
-    await cargarNodos();
+    await Promise.all([cargarNodos(), cargarPlantasDisponibles()]);
 
   } catch (error) {
     console.error("Error actualizando nodo:", error);
@@ -580,6 +631,7 @@ function cargarNodoEnFormulario(nodo) {
   posicionYInput.value = nodo.posicionY ?? "";
   videoUrlInput.value = nodo.videoUrl ?? "";
   nombreCientificoPlantaInput.value = nodo.nombreCientificoPlanta ?? "";
+  cargarPlantasDisponibles(nodo.nombreCientificoPlanta ?? "");
 
   limpiarEstadosFormulario();
   actualizarEstadoEdicion();
@@ -623,7 +675,7 @@ async function eliminarNodo(id) {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo eliminar el nodo");
     }
 
@@ -631,7 +683,7 @@ async function eliminarNodo(id) {
     selectedIdToDelete = null;
 
     mostrarExitoModal(data || "Nodo eliminado correctamente");
-    await cargarNodos();
+    await Promise.all([cargarNodos(), cargarPlantasDisponibles()]);
 
   } catch (error) {
     console.error("Error eliminando nodo:", error);
@@ -787,6 +839,7 @@ function limpiarFormulario() {
   posicionYInput.value = "";
   videoUrlInput.value = "";
   nombreCientificoPlantaInput.value = "";
+  cargarPlantasDisponibles();
   limpiarEstadosFormulario();
   actualizarEstadoEdicion();
   renderMapaAdmin();
@@ -1017,6 +1070,12 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+
+
+
+
+
+
 
 
 

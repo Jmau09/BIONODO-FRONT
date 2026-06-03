@@ -124,7 +124,9 @@
 
             <div class="form-group full-width">
               <label for="nombreCientificoPlanta">Nombre cientifico de la planta</label>
-              <input type="text" id="nombreCientificoPlanta" placeholder="Ingrese el nombre cientifico asociado">
+              <input type="text" id="nombreCientificoPlanta" list="plantasDisponiblesList" placeholder="Elige o escribe una planta disponible">
+              <datalist id="plantasDisponiblesList"></datalist>
+              <small id="nombreCientificoPlantaHint" class="field-message neutral-message">Cargando plantas disponibles...</small>
               <small id="nombreCientificoPlantaError" class="field-message"></small>
             </div>
 
@@ -223,6 +225,7 @@
   <script src="nodos-admin.js"></script>
 </body>
 </html>
+
 
 
 

@@ -248,7 +248,7 @@ async function guardarPlanta() {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo guardar la planta.");
     }
 
@@ -290,7 +290,7 @@ async function actualizarPlanta() {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo actualizar la planta.");
     }
 
@@ -485,7 +485,7 @@ async function eliminarPlanta(nombreCientifico) {
 
     const data = await response.text();
 
-    if (!response.ok) {
+    if (!response.ok || esRespuestaDeError(data)) {
       throw new Error(data || "No se pudo eliminar la planta.");
     }
 
@@ -592,6 +592,11 @@ function obtenerPayloadFormulario() {
   };
 }
 
+function esRespuestaDeError(texto) {
+  const valor = String(texto || "").trim().toLowerCase();
+  return valor.startsWith("error") || valor.includes(" no se pudo ");
+}
+
 function actualizarContador(total) {
   totalPlantas.textContent = `${total} planta${total === 1 ? "" : "s"}`;
 }
@@ -691,3 +696,4 @@ function escapeHtml(value) {
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 }
+

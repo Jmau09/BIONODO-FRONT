@@ -13,6 +13,16 @@ const statUnlockedNodos = document.getElementById("statUnlockedNodos");
 const statPendingNodos = document.getElementById("statPendingNodos");
 const statUnlockedBadges = document.getElementById("statUnlockedBadges");
 
+const accountForm = document.getElementById("accountForm");
+const accountStatusBadge = document.getElementById("accountStatusBadge");
+const accountEmail = document.getElementById("accountEmail");
+const accountNombre = document.getElementById("accountNombre");
+const accountApellido = document.getElementById("accountApellido");
+const accountTelefono = document.getElementById("accountTelefono");
+const accountEdad = document.getElementById("accountEdad");
+const accountPassword = document.getElementById("accountPassword");
+const btnDeleteAccount = document.getElementById("btnDeleteAccount");
+
 const nextBadgeTitle = document.getElementById("nextBadgeTitle");
 const nextBadgeDescription = document.getElementById("nextBadgeDescription");
 const nextBadgeFill = document.getElementById("nextBadgeFill");
@@ -26,6 +36,7 @@ const timelineContainer = document.getElementById("timelineContainer");
 const specialTimelineContainer = document.getElementById("specialTimelineContainer");
 const activityContainer = document.getElementById("activityContainer");
 
+const USERS_API = `${BIONODO_CONFIG.api.users}/api/proyecto/usuario`;
 const NODOS_API = `${BIONODO_CONFIG.api.catalogo}/api/proyecto/nodomapa`;
 const INSIGNIAS_API = `${BIONODO_CONFIG.api.catalogo}/api/proyecto/insignia`;
 const PROGRESS_API = `${BIONODO_CONFIG.api.progress}/api/proyecto/progreso`;
@@ -35,6 +46,7 @@ const BADGE_MILESTONES = Array.isArray(window.BIONODO_BADGE_MILESTONES)
 const MILESTONE_CODES = new Set(BADGE_MILESTONES.map((badge) => badge.code));
 
 let userEmail = null;
+let usuarioActual = null;
 let nodosDisponibles = [];
 let nodosDesbloqueados = [];
 let insigniasDesbloqueadas = [];
@@ -61,6 +73,7 @@ function validarSesionUsuario() {
   userEmail = emailGuardado;
   profileTitle.textContent = `Ruta botanica de ${emailGuardado}`;
   profileText.textContent = "Aqui puedes seguir tu avance, tus insignias y la huella completa de tu recorrido por el campus.";
+  accountEmail.value = emailGuardado;
   return true;
 }
 
@@ -71,6 +84,15 @@ function configurarEventos() {
     BIONODO_CONFIG.clearSession();
     BIONODO_CONFIG.navigate("login");
   });
+
+  accountForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    await actualizarCuenta();
+  });
+
+  btnDeleteAccount.addEventListener("click", async () => {
+    await eliminarCuenta();
+  });
 }
 
 async function cargarPerfil() {
@@ -80,7 +102,8 @@ async function cargarPerfil() {
   activityContainer.innerHTML = `<div class="empty-state">Cargando actividad...</div>`;
 
   try {
-    const [nodos, resumen, desbloqueados, insigniasUsuario] = await Promise.all([
+    const [usuario, nodos, resumen, desbloqueados, insigniasUsuario] = await Promise.all([
+      obtenerUsuario(userEmail),
       obtenerNodos(),
       obtenerResumenProgreso(userEmail),
       obtenerNodosDesbloqueados(userEmail),
@@ -96,6 +119,7 @@ async function cargarPerfil() {
 
     const catalogo = await obtenerDetallesInsigniasPorCodigos(codigosInsignias);
 
+    usuarioActual = usuario;
     nodosDisponibles = Array.isArray(nodos) ? nodos : [];
     nodosDesbloqueados = Array.isArray(desbloqueados) ? desbloqueados : [];
     insigniasDesbloqueadas = Array.isArray(insigniasUsuario) ? insigniasUsuario : [];
@@ -105,6 +129,7 @@ async function cargarPerfil() {
         .map((insignia) => [insignia.codigoInsignia, insignia])
     );
 
+    renderDatosCuenta(usuarioActual);
     renderResumen(resumen);
     renderSiguienteInsignia(resumen);
     renderActividadReciente();
@@ -119,6 +144,21 @@ async function cargarPerfil() {
     activityContainer.innerHTML = `<div class="empty-state">No se pudo cargar la actividad.</div>`;
     mostrarMensaje(error.message || "No se pudo cargar el perfil.", "error");
   }
+}
+
+async function obtenerUsuario(email) {
+  const response = await fetch(`${USERS_API}/buscar/${encodeURIComponent(email)}`);
+
+  if (!response.ok) {
+    throw new Error("No se pudo consultar la informacion de tu cuenta.");
+  }
+
+  const texto = await response.text();
+  if (!texto.trim()) {
+    return null;
+  }
+
+  return JSON.parse(texto);
 }
 
 async function obtenerNodos() {
@@ -185,7 +225,8 @@ async function obtenerDetallesInsigniasPorCodigos(codigos) {
           return null;
         }
 
-        return await response.json();
+        const texto = await response.text();
+        return texto.trim() ? JSON.parse(texto) : null;
       } catch (error) {
         console.error(`No se pudo consultar la insignia ${codigo}:`, error);
         return null;
@@ -194,6 +235,140 @@ async function obtenerDetallesInsigniasPorCodigos(codigos) {
   );
 
   return resultados.filter(Boolean);
+}
+
+function renderDatosCuenta(usuario) {
+  accountEmail.value = usuario?.email || userEmail || "";
+  accountNombre.value = usuario?.nombre || "";
+  accountApellido.value = usuario?.apellido || "";
+  accountTelefono.value = usuario?.telefono || "";
+  accountEdad.value = usuario?.edad ?? "";
+  accountPassword.value = "";
+
+  const nombreVisible = [usuario?.nombre, usuario?.apellido]
+    .filter(Boolean)
+    .join(" ")
+    .trim();
+
+  profileTitle.textContent = nombreVisible
+    ? `Ruta botanica de ${nombreVisible}`
+    : `Ruta botanica de ${userEmail}`;
+  profileText.textContent = nombreVisible
+    ? `Este es el resumen del recorrido de ${nombreVisible} dentro del campus vivo de BIONODO.`
+    : "Aqui puedes seguir tu avance, tus insignias y la huella completa de tu recorrido por el campus.";
+
+  accountStatusBadge.textContent = usuario ? "Cuenta lista" : "Cuenta sin datos";
+}
+
+async function actualizarCuenta() {
+  mostrarMensaje("");
+
+  const payload = construirPayloadCuenta();
+  const validacion = validarCuenta(payload);
+
+  if (validacion) {
+    mostrarMensaje(validacion, "error");
+    return;
+  }
+
+  try {
+    const response = await fetch(`${USERS_API}/update`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.text();
+
+    if (!response.ok || esRespuestaDeError(data)) {
+      throw new Error(data || "No se pudo actualizar la cuenta.");
+    }
+
+    mostrarMensaje(data || "Cuenta actualizada correctamente.", "success");
+    accountPassword.value = "";
+    await cargarPerfil();
+  } catch (error) {
+    console.error("Error actualizando la cuenta:", error);
+    mostrarMensaje(error.message || "No se pudo actualizar la cuenta.", "error");
+  }
+}
+
+async function eliminarCuenta() {
+  const confirmado = window.confirm(
+    "Esta accion eliminara tu cuenta. Si quieres continuar, confirma la eliminacion."
+  );
+
+  if (!confirmado) {
+    return;
+  }
+
+  try {
+    const response = await fetch(`${USERS_API}/eliminar/${encodeURIComponent(userEmail)}`, {
+      method: "DELETE"
+    });
+
+    const data = await response.text();
+
+    if (!response.ok || esRespuestaDeError(data)) {
+      throw new Error(data || "No se pudo eliminar la cuenta.");
+    }
+
+    BIONODO_CONFIG.clearSession();
+    window.alert("Tu cuenta fue eliminada correctamente.");
+    BIONODO_CONFIG.navigate("login");
+  } catch (error) {
+    console.error("Error eliminando la cuenta:", error);
+    mostrarMensaje(error.message || "No se pudo eliminar la cuenta.", "error");
+  }
+}
+
+function construirPayloadCuenta() {
+  return {
+    email: accountEmail.value.trim(),
+    nombre: accountNombre.value.trim(),
+    apellido: accountApellido.value.trim(),
+    telefono: accountTelefono.value.trim(),
+    edad: Number(accountEdad.value),
+    password: accountPassword.value.trim()
+  };
+}
+
+function validarCuenta(payload) {
+  if (!payload.email) {
+    return "No se encontro el correo del usuario actual.";
+  }
+
+  if (!payload.nombre) {
+    return "El nombre es obligatorio.";
+  }
+
+  if (!payload.apellido) {
+    return "El apellido es obligatorio.";
+  }
+
+  if (!payload.telefono) {
+    return "El telefono es obligatorio.";
+  }
+
+  if (!Number.isFinite(payload.edad) || payload.edad <= 0) {
+    return "La edad debe ser mayor que cero.";
+  }
+
+  return "";
+}
+
+function esRespuestaDeError(texto) {
+  const valor = String(texto || "").trim().toLowerCase();
+  return valor.startsWith("error")
+    || valor.includes(" no se pudo ")
+    || valor.includes("no existe")
+    || valor.includes("no exite")
+    || valor.includes("no encontrado")
+    || valor.includes("obligatorio")
+    || valor.includes("ya existe")
+    || valor.includes("incorrecta");
 }
 
 function renderResumen(resumen) {

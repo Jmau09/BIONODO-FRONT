@@ -2057,16 +2057,10 @@ body::after {
   max-width: none !important;
 }
 
-/* Mobile map calibration for final campus image */
+/* Mobile map size without moving stored node coordinates */
 @media (max-width: 760px) {
   .map-wrapper {
     min-height: 350px;
-  }
-
-  .campus-map-image,
-  .map-layer {
-    transform: scale(1.22) translateY(-6px);
-    transform-origin: center center;
   }
 
   .map-node {
@@ -2107,11 +2101,6 @@ body::after {
     min-height: 320px;
   }
 
-  .campus-map-image,
-  .map-layer {
-    transform: scale(1.28) translateY(-8px);
-  }
-
   .map-node {
     width: 16px;
     height: 16px;
@@ -2126,3 +2115,4 @@ body::after {
     height: 16px;
   }
 }
+

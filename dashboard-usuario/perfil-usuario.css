@@ -548,3 +548,100 @@ body {
 }
 
 
+
+.account-section {
+  margin-bottom: 18px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid rgba(46, 125, 50, 0.1);
+  background: rgba(243, 248, 245, 0.95);
+}
+
+.account-header {
+  margin-bottom: 14px;
+}
+
+.account-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-group {
+  display: grid;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #2e7d32;
+  font-weight: 700;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 125, 50, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f2937;
+  font-size: 0.96rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: rgba(46, 125, 50, 0.38);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.08);
+}
+
+.form-group input[readonly] {
+  background: rgba(235, 239, 242, 0.9);
+  color: #4b5563;
+}
+
+.field-note {
+  color: #5f6b67;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-actions .btn-primary,
+.account-actions .btn-danger {
+  flex: 1 1 220px;
+}
+
+.btn-danger {
+  border: none;
+  border-radius: 999px;
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, #c62828, #961f1f);
+  box-shadow: 0 10px 24px rgba(150, 31, 31, 0.22);
+}
+
+.btn-danger:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 720px) {
+  .account-form {
+    grid-template-columns: 1fr;
+  }
+
+  .account-actions {
+    flex-direction: column;
+  }
+}
